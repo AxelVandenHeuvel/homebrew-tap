@@ -1,29 +1,25 @@
 cask "speakez" do
-  version "0.1.2"
-  sha256 "21d10b75f83215670a356ac1548a4ed80e646dacffd7df74721724b0233b320a"
+  version "0.1.3"
+  sha256 "ec1a80e1d2f757a388d6e37127d3b84b64e2318e18d72100921e55720ea750fe"
 
   url "https://github.com/AxelVandenHeuvel/speak-ez/releases/download/v#{version}/speakEZ-#{version}.zip"
   name "speakEZ"
-  desc "Fully local dictation: hold a key, speak, clean text appears at your cursor"
+  desc "On-device dictation with live typing and spoken corrections"
   homepage "https://github.com/AxelVandenHeuvel/speak-ez"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "speakEZ.app"
 
-  postflight do
-    system_command "/usr/bin/open", args: ["#{appdir}/speakEZ.app"]
-  end
-
-  caveats <<~EOS
-    On first launch, grant Microphone, Input Monitoring, and Accessibility,
-    then use the menu bar's "Relaunch speakEZ" so macOS applies them.
-    The speech model (~1 GB) downloads on first run.
-  EOS
-
   zap trash: [
     "~/Library/Application Support/speakEZ",
-    "~/Library/Application Support/FluidAudio",
+    "~/Library/Preferences/dev.speakez.SpeakEz.plist",
   ]
+
+  caveats <<~EOS
+    Open speakEZ from Applications and allow Microphone, Input Monitoring,
+    and Accessibility. Choose "Relaunch speakEZ" from the menu bar.
+    Once the speech model downloads (about 1 GB), hold Right Option to dictate.
+  EOS
 end
