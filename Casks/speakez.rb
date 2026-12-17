@@ -5,7 +5,7 @@ cask "speakez" do
   url "https://github.com/AxelVandenHeuvel/speak-ez/releases/download/v#{version}/speakEZ.dmg"
   name "speakEZ"
   desc "On-device dictation with live typing and spoken corrections"
-  homepage "https://axelvandenheuvel.github.io/speak-ez/"
+  homepage "https://speakez.live/"
 
   auto_updates true
   depends_on arch: :arm64
