@@ -1,6 +1,6 @@
 cask "speakez" do
-  version "0.1.4"
-  sha256 "219a10bba8366181d1dd1aea5e22755ff175150bab552ee875dd9083ea2fe3d4"
+  version "0.1.5"
+  sha256 "3637745e5e25be13231fbca59c033eb0e75056d667f263ecb521cde77aa16c6c"
 
   url "https://github.com/AxelVandenHeuvel/speak-ez/releases/download/v#{version}/speakEZ.dmg"
   name "speakEZ"
